@@ -1,0 +1,22 @@
+{
+  "annotations": {
+    "changelogDate": "20260622204710"
+  },
+  "applications": ["*"],
+  "dto": "mapstruct",
+  "fields": [],
+  "jpaMetamodelFiltering": true,
+  "name": "DataSource",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "name",
+      "otherEntityName": "dataSourceType",
+      "relationshipName": "sourceType",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

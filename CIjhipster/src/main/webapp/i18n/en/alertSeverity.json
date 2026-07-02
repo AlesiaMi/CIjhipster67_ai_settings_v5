@@ -1,0 +1,25 @@
+{
+  "cIjhipsterApp": {
+    "alertSeverity": {
+      "home": {
+        "title": "Alert Severities",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Alert Severity",
+        "createOrEditLabel": "Create or edit a Alert Severity",
+        "notFound": "No Alert Severities found"
+      },
+      "created": "A new Alert Severity is created with identifier {{ param }}",
+      "updated": "A Alert Severity is updated with identifier {{ param }}",
+      "deleted": "A Alert Severity is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Alert Severity {{ id }}?"
+      },
+      "detail": {
+        "title": "Alert Severity"
+      },
+      "id": "ID",
+      "code": "Code",
+      "name": "Name"
+    }
+  }
+}

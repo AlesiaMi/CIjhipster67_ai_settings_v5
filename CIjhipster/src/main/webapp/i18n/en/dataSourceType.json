@@ -1,0 +1,25 @@
+{
+  "cIjhipsterApp": {
+    "dataSourceType": {
+      "home": {
+        "title": "Data Source Types",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Data Source Type",
+        "createOrEditLabel": "Create or edit a Data Source Type",
+        "notFound": "No Data Source Types found"
+      },
+      "created": "A new Data Source Type is created with identifier {{ param }}",
+      "updated": "A Data Source Type is updated with identifier {{ param }}",
+      "deleted": "A Data Source Type is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Data Source Type {{ id }}?"
+      },
+      "detail": {
+        "title": "Data Source Type"
+      },
+      "id": "ID",
+      "code": "Code",
+      "name": "Name"
+    }
+  }
+}

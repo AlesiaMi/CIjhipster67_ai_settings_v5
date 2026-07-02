@@ -1,0 +1,26 @@
+{
+  "cIjhipsterApp": {
+    "aiModel": {
+      "home": {
+        "title": "Ai Models",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Ai Model",
+        "createOrEditLabel": "Create or edit a Ai Model",
+        "notFound": "No Ai Models found"
+      },
+      "created": "A new Ai Model is created with identifier {{ param }}",
+      "updated": "A Ai Model is updated with identifier {{ param }}",
+      "deleted": "A Ai Model is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Ai Model {{ id }}?"
+      },
+      "detail": {
+        "title": "Ai Model"
+      },
+      "id": "ID",
+      "provider": "Provider",
+      "modelName": "Model Name",
+      "isActive": "Is Active"
+    }
+  }
+}

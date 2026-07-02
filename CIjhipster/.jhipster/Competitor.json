@@ -1,0 +1,14 @@
+{
+  "annotations": {
+    "changelogDate": "20260622204709"
+  },
+  "applications": ["*"],
+  "dto": "mapstruct",
+  "fields": [],
+  "jpaMetamodelFiltering": true,
+  "name": "Competitor",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

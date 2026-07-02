@@ -1,0 +1,46 @@
+entity AnalysisStatus {
+  code String required unique
+  name String required
+}
+
+entity AiModel {
+  provider String required
+  modelName String required unique
+  isActive Boolean required
+}
+
+entity AlertSeverity {
+  code String required unique
+  name String required
+}
+
+entity AlertStatus {
+  code String required unique
+  name String required
+}
+
+entity RunStatus {
+  code String required unique
+  name String required
+}
+
+entity DataSourceType {
+  code String required unique
+  name String required
+}
+
+relationship ManyToOne {
+  AnalysisResult{sentiment(name)} to Sentiment
+  AnalysisResult{status(name)} to AnalysisStatus
+  AnalysisResult{aiModel(modelName)} to AiModel
+
+  CiAlert{severity(name)} to AlertSeverity
+  CiAlert{status(name)} to AlertStatus
+
+  CollectionRun{status(name)} to RunStatus
+
+  DataSource{sourceType(name)} to DataSourceType
+}
+
+service * with no
+paginate * with no

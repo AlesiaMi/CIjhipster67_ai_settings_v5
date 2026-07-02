@@ -1,0 +1,88 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-ai-model-heading" data-cy="AiModelCreateUpdateHeading" jhiTranslate="cIjhipsterApp.aiModel.home.createOrEditLabel">
+        Create or edit a Ai Model
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let providerRef = editForm.get('provider')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_provider" jhiTranslate="cIjhipsterApp.aiModel.provider">Provider</label>
+          <input type="text" class="form-control" name="provider" id="field_provider" data-cy="provider" formControlName="provider" />
+          @if (providerRef.invalid && (providerRef.dirty || providerRef.touched)) {
+            <div>
+              @if (editForm.get('provider')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let modelNameRef = editForm.get('modelName')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_modelName" jhiTranslate="cIjhipsterApp.aiModel.modelName">Model Name</label>
+          <input type="text" class="form-control" name="modelName" id="field_modelName" data-cy="modelName" formControlName="modelName" />
+          @if (modelNameRef.invalid && (modelNameRef.dirty || modelNameRef.touched)) {
+            <div>
+              @if (editForm.get('modelName')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let isActiveRef = editForm.get('isActive')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_isActive" jhiTranslate="cIjhipsterApp.aiModel.isActive">Is Active</label>
+          <input type="checkbox" class="form-check" name="isActive" id="field_isActive" data-cy="isActive" formControlName="isActive" />
+          @if (isActiveRef.invalid && (isActiveRef.dirty || isActiveRef.touched)) {
+            <div>
+              @if (editForm.get('isActive')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_apiKey">API Key</label>
+          <input type="password" class="form-control" name="apiKey" id="field_apiKey" data-cy="apiKey" formControlName="apiKey" autocomplete="off" />
+          <small class="form-text text-muted">Ключ хранится в базе и используется активной моделью. Для OpenRouter/OpenAI вставьте ключ сюда.</small>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_baseUrl">Base URL</label>
+          <input type="text" class="form-control" name="baseUrl" id="field_baseUrl" data-cy="baseUrl" formControlName="baseUrl" placeholder="https://openrouter.ai/api/v1/chat/completions" />
+          <small class="form-text text-muted">Можно оставить пустым: будет использован URL из application.yml.</small>
+        </div>
+
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

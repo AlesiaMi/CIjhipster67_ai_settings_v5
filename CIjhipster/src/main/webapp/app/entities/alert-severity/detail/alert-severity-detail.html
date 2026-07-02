@@ -1,0 +1,38 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (alertSeverity(); as alertSeverityRef) {
+      <div>
+        <h2 data-cy="alertSeverityDetailsHeading"><span jhiTranslate="cIjhipsterApp.alertSeverity.detail.title">Alert Severity</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ alertSeverityRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="cIjhipsterApp.alertSeverity.code">Code</span></dt>
+          <dd>
+            <span>{{ alertSeverityRef.code }}</span>
+          </dd>
+          <dt><span jhiTranslate="cIjhipsterApp.alertSeverity.name">Name</span></dt>
+          <dd>
+            <span>{{ alertSeverityRef.name }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/alert-severity', alertSeverityRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

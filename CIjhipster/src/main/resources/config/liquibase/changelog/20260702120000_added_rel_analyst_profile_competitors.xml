@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+        http://www.liquibase.org/xml/ns/dbchangelog-ext
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <changeSet id="20260702120000-1" author="manual">
+        <createTable tableName="rel_analyst_profile__competitors">
+            <column name="analyst_profile_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="competitors_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addPrimaryKey
+            tableName="rel_analyst_profile__competitors"
+            columnNames="analyst_profile_id, competitors_id"
+            constraintName="pk_rel_analyst_profile_competitors"/>
+
+        <addForeignKeyConstraint
+            baseTableName="rel_analyst_profile__competitors"
+            baseColumnNames="analyst_profile_id"
+            referencedTableName="analyst_profile"
+            referencedColumnNames="id"
+            constraintName="fk_rel_analyst_profile_competitors__analyst_profile_id"/>
+
+        <addForeignKeyConstraint
+            baseTableName="rel_analyst_profile__competitors"
+            baseColumnNames="competitors_id"
+            referencedTableName="competitor"
+            referencedColumnNames="id"
+            constraintName="fk_rel_analyst_profile_competitors__competitors_id"/>
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,25 @@
+{
+  "cIjhipsterApp": {
+    "alertStatus": {
+      "home": {
+        "title": "Alert Statuses",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Alert Status",
+        "createOrEditLabel": "Create or edit a Alert Status",
+        "notFound": "No Alert Statuses found"
+      },
+      "created": "A new Alert Status is created with identifier {{ param }}",
+      "updated": "A Alert Status is updated with identifier {{ param }}",
+      "deleted": "A Alert Status is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Alert Status {{ id }}?"
+      },
+      "detail": {
+        "title": "Alert Status"
+      },
+      "id": "ID",
+      "code": "Code",
+      "name": "Name"
+    }
+  }
+}

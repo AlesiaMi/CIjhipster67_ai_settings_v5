@@ -1,0 +1,40 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (dataSourceType(); as dataSourceTypeRef) {
+      <div>
+        <h2 data-cy="dataSourceTypeDetailsHeading">
+          <span jhiTranslate="cIjhipsterApp.dataSourceType.detail.title">Data Source Type</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ dataSourceTypeRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="cIjhipsterApp.dataSourceType.code">Code</span></dt>
+          <dd>
+            <span>{{ dataSourceTypeRef.code }}</span>
+          </dd>
+          <dt><span jhiTranslate="cIjhipsterApp.dataSourceType.name">Name</span></dt>
+          <dd>
+            <span>{{ dataSourceTypeRef.name }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/data-source-type', dataSourceTypeRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

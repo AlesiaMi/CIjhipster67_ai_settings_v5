@@ -1,0 +1,28 @@
+@if (alertStatus) {
+  <form name="deleteForm" (ngSubmit)="confirmDelete(alertStatus.id!)">
+    <div class="modal-header">
+      <h4 class="modal-title" data-cy="alertStatusDeleteDialogHeading" jhiTranslate="entity.delete.title">Confirm delete operation</h4>
+    </div>
+
+    <div class="modal-body">
+      <jhi-alert-error />
+      <p
+        id="jhi-delete-alertStatus-heading"
+        jhiTranslate="cIjhipsterApp.alertStatus.delete.question"
+        [translateValues]="{ id: alertStatus.id }"
+      >
+        Are you sure you want to delete Alert Status {{ alertStatus.id }}?
+      </p>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-dismiss="modal" (click)="cancel()">
+        <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+      </button>
+
+      <button id="jhi-confirm-delete-alertStatus" data-cy="entityConfirmDeleteButton" type="submit" class="btn btn-danger">
+        <fa-icon icon="times" />&nbsp;<span jhiTranslate="entity.action.delete">Delete</span>
+      </button>
+    </div>
+  </form>
+}

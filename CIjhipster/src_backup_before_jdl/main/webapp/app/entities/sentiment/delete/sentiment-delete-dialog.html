@@ -1,0 +1,24 @@
+@if (sentiment) {
+  <form name="deleteForm" (ngSubmit)="confirmDelete(sentiment.id!)">
+    <div class="modal-header">
+      <h4 class="modal-title" data-cy="sentimentDeleteDialogHeading" jhiTranslate="entity.delete.title">Confirm delete operation</h4>
+    </div>
+
+    <div class="modal-body">
+      <jhi-alert-error />
+      <p id="jhi-delete-sentiment-heading" jhiTranslate="cIjhipsterApp.sentiment.delete.question" [translateValues]="{ id: sentiment.id }">
+        Translation missing for cIjhipsterApp.sentiment.delete.question
+      </p>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-dismiss="modal" (click)="cancel()">
+        <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+      </button>
+
+      <button id="jhi-confirm-delete-sentiment" data-cy="entityConfirmDeleteButton" type="submit" class="btn btn-danger">
+        <fa-icon icon="times" />&nbsp;<span jhiTranslate="entity.action.delete">Delete</span>
+      </button>
+    </div>
+  </form>
+}

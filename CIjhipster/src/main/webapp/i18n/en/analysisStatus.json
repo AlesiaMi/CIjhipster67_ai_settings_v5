@@ -1,0 +1,25 @@
+{
+  "cIjhipsterApp": {
+    "analysisStatus": {
+      "home": {
+        "title": "Analysis Statuses",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Analysis Status",
+        "createOrEditLabel": "Create or edit a Analysis Status",
+        "notFound": "No Analysis Statuses found"
+      },
+      "created": "A new Analysis Status is created with identifier {{ param }}",
+      "updated": "A Analysis Status is updated with identifier {{ param }}",
+      "deleted": "A Analysis Status is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Analysis Status {{ id }}?"
+      },
+      "detail": {
+        "title": "Analysis Status"
+      },
+      "id": "ID",
+      "code": "Code",
+      "name": "Name"
+    }
+  }
+}
